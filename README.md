@@ -57,6 +57,15 @@ Benchmark-specific setup, training, and evaluation instructions are maintained u
 
 - [LIBERO examples](examples/libero/LIBERO.md)
 
+## Third-party evaluation
+
+[WAMProbe v0.1.0rc1](https://github.com/myheart521/WAMProbe/releases/tag/v0.1.0rc1)
+provides a pinned independent integration for StarWAM commit
+[`f6c771f`](https://github.com/shaohua-pan/StarWAM/tree/f6c771fc3be0a9bc271ea4f1531d8ea35efb0ec7),
+including a [capability and result card](https://myheart521.github.io/WAMProbe/models/STARWAM/)
+and a [reproducibility guide](https://myheart521.github.io/WAMProbe/reproducibility/REPRODUCIBILITY/).
+These are third-party results and do not imply endorsement by the StarWAM authors.
+
 ## Model Zoo
 
 Pretrained LIBERO checkpoints are released on ModelScope:
