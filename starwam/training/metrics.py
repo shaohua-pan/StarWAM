@@ -180,6 +180,7 @@ def evaluate_batch(
 
     B = video.shape[0]
     T_a = action_horizon if action_horizon is not None else action_gt.shape[1]
+    action_is_pad = is_pad[:, :T_a] if is_pad is not None else None
 
     pred_actions = []
     for b in range(B):
@@ -194,7 +195,7 @@ def evaluate_batch(
         )
         pred_actions.append(pred_a)
     pred_action = torch.cat(pred_actions, dim=0)
-    am = action_mse(pred_action, action_gt[:, :T_a], is_pad=is_pad)
+    am = action_mse(pred_action, action_gt[:, :T_a], is_pad=action_is_pad)
     metrics["action_mse"] = float(am["mse"].item())
 
     if compute_video:
