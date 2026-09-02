@@ -97,7 +97,11 @@ def save_text_cache(path: str | Path, context: torch.Tensor, mask: torch.Tensor,
     # (context_mask -> SDPA attn_mask), so padded rows never affect the output.
     # load_text_cache re-pads to text_len and reconstructs the mask.
     if mask.ndim == 1 and context.ndim == 2 and mask.numel() == context.shape[0]:
-        n = int(mask.sum().item())
+        # Do not use mask.sum() as the retained length: attention masks may
+        # contain interior padding, in which case summing would drop a later
+        # valid token. Keep the shortest prefix that contains every valid row.
+        valid_positions = mask.nonzero(as_tuple=False).flatten()
+        n = int(valid_positions[-1].item()) + 1 if valid_positions.numel() else 0
         if 0 < n < context.shape[0]:
             context = context[:n]
             mask = mask[:n]
